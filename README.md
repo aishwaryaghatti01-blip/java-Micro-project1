@@ -1,165 +1,63 @@
-# java-Micro-project1
-java linked loop program
- 
-import java.util.Scanner;
+details about code how works
+Name :Aishwarya Virupakshappa Ghatti
+USN :2BL25CS010, 3RD SEM
 
-class LinkedList {
+## How the Code Works
 
-    // Inner Node class
-    class Node {
-        int data;
-        Node next;
+This project implements a **Singly Linked List using an Inner Node Class in Java**. A linked list is a linear data structure in which elements are stored in separate nodes. Each node contains data and a reference to the next node.
 
-        Node(int data) {
-            this.data = data;
-            next = null;
-        }
-    }
+### 1. Node Class
+The `Node` class is created inside the `LinkedList` class, so it is called an inner class. Each node contains two parts:
+- `data`: Stores the integer value.
+- `next`: Stores the reference to the next node.
 
-    Node head = null;
+The constructor initializes the node with a value and sets `next` to `null`.
 
-    // Insert node at the end
-    void insert(int data) {
-        Node newNode = new Node(data);
+### 2. Head Reference
+The `head` variable points to the first node of the linked list. Initially, it is set to `null`, which means the list is empty.
 
-        if (head == null) {
-            head = newNode;
-        } else {
-            Node temp = head;
+### 3. Insert Operation
+The `insert()` method adds a new node at the end of the linked list.
+- A new node is created with the given value.
+- If the list is empty, the new node becomes the head.
+- Otherwise, the program traverses the list until it reaches the last node.
+- The new node is connected to the last node.
 
-            while (temp.next != null) {
-                temp = temp.next;
-            }
+### 4. Display Operation
+The `display()` method displays all the elements in the linked list.
+- It starts from the head node.
+- It visits each node using the `next` reference.
+- It prints the data of every node.
+- The traversal stops when the reference becomes `null`.
 
-            temp.next = newNode;
-        }
+### 5. Delete Operation
+The `delete()` method removes a node containing the specified value.
+- It first checks whether the list is empty.
+- If the first node contains the required value, the head is updated.
+- Otherwise, it searches for the required node.
+- The previous node is connected to the next node, removing the selected node from the list.
 
-        System.out.println(data + " inserted successfully.");
-    }
+### 6. Search Operation
+The `search()` method checks whether a particular element is present in the linked list.
+- It starts searching from the head.
+- It compares each node's data with the given value.
+- If the value is found, its position is displayed.
+- If the value is not found, an appropriate message is displayed.
 
-    // Display linked list
-    void display() {
-        if (head == null) {
-            System.out.println("Linked List is empty.");
-            return;
-        }
+### 7. Switch Statement
+The switch statement provides a menu-driven interface. The user can select an operation such as Insert, Display, Delete, Search or Exit.
 
-        Node temp = head;
+### 8. Do-While Loop
+The do-while loop repeatedly displays the menu and accepts the user's choice. It continues until the user selects the Exit option.
 
-        System.out.print("Linked List: ");
+### Concepts Demonstrated
+- Inner Classes
+- Constructors
+- Object Creation
+- Object References
+- Linked List Operations
+- Loops and Conditional Statements
+- Switch Statement
 
-        while (temp != null) {
-            System.out.print(temp.data + " -> ");
-            temp = temp.next;
-        }
-
-        System.out.println("NULL");
-    }
-
-    // Delete node by value
-    void delete(int key) {
-        if (head == null) {
-            System.out.println("Linked List is empty.");
-            return;
-        }
-
-        if (head.data == key) {
-            head = head.next;
-            System.out.println(key + " deleted successfully.");
-            return;
-        }
-
-        Node temp = head;
-
-        while (temp.next != null &&
-               temp.next.data != key) {
-            temp = temp.next;
-        }
-
-        if (temp.next == null) {
-            System.out.println("Element not found.");
-        } else {
-            temp.next = temp.next.next;
-            System.out.println(key + " deleted successfully.");
-        }
-    }
-
-    // Search element
-    void search(int key) {
-        Node temp = head;
-        int position = 1;
-
-        while (temp != null) {
-            if (temp.data == key) {
-                System.out.println(
-                    key + " found at position " + position
-                );
-                return;
-            }
-
-            temp = temp.next;
-            position++;
-        }
-
-        System.out.println("Element not found.");
-    }
-}
-
-// Main class
-public class Main {
-
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-        LinkedList list = new LinkedList();
-
-        int choice, data;
-
-        do {
-            System.out.println("\n===== LINKED LIST WITH INNER NODE =====");
-            System.out.println("1. Insert");
-            System.out.println("2. Display");
-            System.out.println("3. Delete");
-            System.out.println("4. Search");
-            System.out.println("5. Exit");
-
-            System.out.print("Enter your choice: ");
-            choice = sc.nextInt();
-
-            switch (choice) {
-
-                case 1:
-                    System.out.print("Enter data: ");
-                    data = sc.nextInt();
-                    list.insert(data);
-                    break;
-
-                case 2:
-                    list.display();
-                    break;
-
-                case 3:
-                    System.out.print("Enter element to delete: ");
-                    data = sc.nextInt();
-                    list.delete(data);
-                    break;
-
-                case 4:
-                    System.out.print("Enter element to search: ");
-                    data = sc.nextInt();
-                    list.search(data);
-                    break;
-
-                case 5:
-                    System.out.println("Thank you!");
-                    break;
-
-                default:
-                    System.out.println("Invalid choice.");
-            }
-
-        } while (choice != 5);
-
-        sc.close();
-    }
-}
+### Conclusion
+This project demonstrates the implementation of a singly linked list using an inner class in Java. It helps understand how nodes are created, connected and managed dynamically, along with basic linked list operations such as insertion, deletion, searching and displaying elements.
